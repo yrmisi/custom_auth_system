@@ -1,0 +1,52 @@
+[project]
+name = "custom-auth-system"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14.3"
+dependencies = [
+    "django>=6.0.4",
+    "django-filter>=25.2",
+    "djangorestframework>=3.17.1",
+    "drf-spectacular>=0.29.0",
+    "markdown>=3.10.2",
+    "psycopg[binary,pool]>=3.3.3",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.13.1",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.3.1",
+    "isort>=8.0.1",
+    "pre-commit>=4.5.1",
+]
+
+[tool.isort]
+# isort settings
+profile = "black"
+line_length = 100
+src_paths  = ["auth_system"]
+known_first_party = ["access", "auth_system", "core", "user", "config"]
+known_third_party = ["django", "pydantic"]
+
+
+[tool.black]
+# Black settings
+line-length = 100
+skip-string-normalization = true
+include = "./*.py"
+extend-exclude = '''
+/(\\.venv|\\.git|__pycache__)/
+'''
+force-exclude = '''
+/(\\.venv|\\.git|__pycache__)/
+'''
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
